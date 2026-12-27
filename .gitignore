@@ -1,0 +1,44 @@
+# Python cache / build
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments (never commit)
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets (never commit — use .env.example instead)
+.env
+.env.local
+.env.*.local
+
+# Django local runtime
+*.log
+db.sqlite3-journal
+staticfiles/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Cursor local settings
+.cursor/
+
+# Testing / coverage tools
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DANIEL{% endblock %}</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("daniel-theme");
+          var theme = saved;
+          if (theme !== "dark" && theme !== "light") {
+            theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          if (theme === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="{% static 'website/css/fonts.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'website/css/theme.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+    <script src="{% static 'website/js/lucide.min.js' %}"></script>
+  </head>
+  <body class="font-sans text-stone-900 bg-stone-50 antialiased min-h-screen flex flex-col overflow-x-hidden">
+    {% include "website/components/navbar.html" %}
+    {% include "website/components/message.html" %}
+    <main class="flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "website/components/footer.html" %}
+    {% include "website/components/bottom_nav.html" %}
+    <script src="{% static 'website/js/theme.js' %}"></script>
+    <script src="{% static 'website/js/main.js' %}"></script>
+    <script src="{% static 'website/js/navbar.js' %}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
